@@ -10,6 +10,7 @@ import { getAdminBlogPosts } from "@/lib/blog-repository"
 import { isMongoConfigured } from "@/lib/mongodb"
 import { AdminDashboard } from "@/components/admin/admin-dashboard"
 import { AdminLogin } from "@/components/admin/admin-login"
+import { BlurLoadingSkeleton } from "@/components/blur-loading-skeleton"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 
@@ -55,13 +56,7 @@ export default function AdminPage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        <Suspense
-          fallback={
-            <p className="py-16 text-sm text-muted-foreground">
-              Loading Admin CMS...
-            </p>
-          }
-        >
+        <Suspense fallback={<BlurLoadingSkeleton variant="admin" />}>
           <AdminContentLoader />
         </Suspense>
       </main>

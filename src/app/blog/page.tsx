@@ -7,6 +7,7 @@ import { portfolioConfig } from "@/data/portfolio"
 import { getPublishedBlogPosts } from "@/lib/blog-repository"
 import { cn } from "@/lib/utils"
 import { BlogExplorer } from "@/components/blog-explorer"
+import { BlurLoadingSkeleton } from "@/components/blur-loading-skeleton"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Badge } from "@/components/ui/badge"
@@ -85,11 +86,7 @@ export default function BlogPage() {
             </Link>
           </div>
 
-          <Suspense
-            fallback={
-              <p className="text-sm text-muted-foreground">Loading articles...</p>
-            }
-          >
+          <Suspense fallback={<BlurLoadingSkeleton variant="blog-list" />}>
             <BlogListLoader />
           </Suspense>
         </section>

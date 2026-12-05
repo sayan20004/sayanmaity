@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils"
 import { BlogArticleContent } from "@/components/blog-article-content"
 import { BlogCard } from "@/components/blog-card"
 import { BlogTableOfContents } from "@/components/blog-toc"
+import { BlurLoadingSkeleton } from "@/components/blur-loading-skeleton"
 import { CopyArticleLinkButton } from "@/components/copy-article-link-button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -375,13 +376,7 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6">
-        <Suspense
-          fallback={
-            <div className="py-16 text-sm text-muted-foreground">
-              Loading article...
-            </div>
-          }
-        >
+        <Suspense fallback={<BlurLoadingSkeleton variant="blog-detail" />}>
           <BlogPostArticleView params={params} />
         </Suspense>
       </main>

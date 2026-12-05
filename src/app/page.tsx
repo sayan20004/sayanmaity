@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { BlogSection } from "@/components/blog-section"
+import { BlurLoadingSkeleton } from "@/components/blur-loading-skeleton"
 import { ContactSection } from "@/components/contact-section"
 import { ExperienceSection } from "@/components/experience-section"
 import { HeroSection } from "@/components/hero-section"
@@ -20,7 +21,7 @@ export default function HomePage() {
         <Separator />
         <ExperienceSection />
         <Separator />
-        <Suspense fallback={null}>
+        <Suspense fallback={<BlurLoadingSkeleton variant="blog-section" />}>
           <BlogSection />
         </Suspense>
         <Separator />

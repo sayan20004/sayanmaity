@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google"
 
 import { portfolioConfig } from "@/data/portfolio"
 import { getSiteUrl } from "@/lib/site-url"
+import { BlurPageLoader } from "@/components/blur-page-loader"
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
@@ -52,7 +54,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
@@ -63,7 +64,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <SmoothScrollProvider>
+              <BlurPageLoader>{children}</BlurPageLoader>
+            </SmoothScrollProvider>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

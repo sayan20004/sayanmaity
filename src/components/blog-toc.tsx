@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useLenis } from "lenis/react"
 import { ListTree } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -16,6 +17,7 @@ interface BlogTableOfContentsProps {
 
 export function BlogTableOfContents({ headings }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = React.useState<string>(headings[0]?.id ?? "")
+  const lenis = useLenis()
 
   React.useEffect(() => {
     if (headings.length === 0) return
@@ -60,7 +62,11 @@ export function BlogTableOfContents({ headings }: BlogTableOfContentsProps) {
 
     event.preventDefault()
     setActiveId(id)
-    target.scrollIntoView({ behavior: "smooth", block: "start" })
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -88 })
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
     window.history.replaceState(null, "", `#${id}`)
   }
 
