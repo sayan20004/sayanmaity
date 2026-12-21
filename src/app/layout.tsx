@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
+import Script from "next/script"
 
 import { portfolioConfig } from "@/data/portfolio"
 import { getSiteUrl } from "@/lib/site-url"
@@ -57,7 +58,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <script src="https://echowidget.quantodesk.com/widget.js" data-key="a277eebc6968ce50a6c3877bec80b52e85796161"></script>
+      
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider
           attribute="class"
@@ -65,6 +66,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <script src="https://echowidget.quantodesk.com/widget.js" data-key="a277eebc6968ce50a6c3877bec80b52e85796161"></script>
           <TooltipProvider>
             <SmoothScrollProvider>
               <BlurPageLoader>{children}</BlurPageLoader>
