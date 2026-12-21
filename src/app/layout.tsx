@@ -66,7 +66,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <script src="https://echo.quantodesk.com/widget.js" data-key="a277eebc6968ce50a6c3877bec80b52e85796161"></script>
+          <Script src="https://echo.quantodesk.com/widget.js" data-key="a277eebc6968ce50a6c3877bec80b52e85796161"></script>
           <TooltipProvider>
             <SmoothScrollProvider>
               <BlurPageLoader>{children}</BlurPageLoader>
